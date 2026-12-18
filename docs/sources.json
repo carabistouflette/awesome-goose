@@ -1,5 +1,5 @@
 {
-  "review_date": "2026-11-15",
+  "review_date": "2026-12-18",
   "scope": "Public README/source review; upstream test claims were not independently rerun. Null license marks a research/watchlist candidate, not an admitted package. Search aliases and caution notes are editorial discovery metadata tied to these reviewed snapshots. Requirement records describe upstream declarations; absent fields stay unclassified and platform notes are not a verified support matrix.",
   "repositories": [
     {
@@ -586,6 +586,181 @@
               "desktop64"
             ],
             "note": "Desktop 64-bit; callback/platform limits."
+          }
+        ]
+      }
+    },
+    {
+      "repository": "Lemon4ksan/goose-audio",
+      "commit": "9baa66f4dfa86b47b01254f5b1e82f067724e1d5",
+      "readme": "https://github.com/Lemon4ksan/goose-audio/blob/9baa66f4dfa86b47b01254f5b1e82f067724e1d5/README.md",
+      "reviewed": "2026-12-18",
+      "license": "Apache-2.0",
+      "search_aliases": [
+        "audio",
+        "wasapi",
+        "coreaudio",
+        "pulseaudio",
+        "alsa",
+        "mixer",
+        "loopback"
+      ],
+      "requirements": {
+        "native": [
+          "C11 compiler (GCC or Clang) for dynamic OS audio sink and capture shims"
+        ],
+        "platform": [
+          {
+            "tags": [
+              "desktop64"
+            ],
+            "note": "Tested on Linux x64, macOS arm64, and Windows x64 with Goose v2026.5; Windows process loopback requires Windows 10 build 20348+ or Windows 11."
+          }
+        ]
+      }
+    },
+    {
+      "repository": "Lemon4ksan/goose-etch",
+      "commit": "a6e90e98bed2d1e4780c764f3fce266edd4abab6",
+      "readme": "https://github.com/Lemon4ksan/goose-etch/blob/a6e90e98bed2d1e4780c764f3fce266edd4abab6/README.md",
+      "reviewed": "2026-12-18",
+      "license": "Apache-2.0",
+      "search_aliases": [
+        "metadata",
+        "id3",
+        "flac",
+        "ogg",
+        "mp4",
+        "exif",
+        "sans-io",
+        "privacy"
+      ],
+      "search_cautions": [
+        {
+          "terms": [
+            "tiff write",
+            "heif write",
+            "gif write",
+            "svg write",
+            "jxl write"
+          ],
+          "note": "etch::write returns UnsupportedFormat for TIFF, GIF, SVG, JPEG XL, and HEIF."
+        }
+      ],
+      "requirements": {
+        "implementation": {
+          "kind": "goose",
+          "note": "Pure-Goose Sans-IO core using std only."
+        },
+        "platform": [
+          {
+            "tags": [
+              "desktop64",
+              "other"
+            ],
+            "note": "Tested on Linux x64, macOS arm64, Windows x64, and freestanding wasm32 with Goose v2026.5."
+          }
+        ]
+      }
+    },
+    {
+      "repository": "Lemon4ksan/goose-l10n",
+      "commit": "30390c36eb665f4a3b9acb230a8a685d05bcf2c0",
+      "readme": "https://github.com/Lemon4ksan/goose-l10n/blob/30390c36eb665f4a3b9acb230a8a685d05bcf2c0/README.md",
+      "reviewed": "2026-12-18",
+      "license": "Apache-2.0",
+      "search_aliases": [
+        "l10n",
+        "i18n",
+        "localization",
+        "xcstrings",
+        "cldr",
+        "plural",
+        "accept-language"
+      ],
+      "requirements": {
+        "native": [
+          "Python 3 (optional, for build-time tools/xcstrings_gen.py catalog generation)"
+        ],
+        "implementation": {
+          "kind": "goose",
+          "note": "Pure-Goose runtime using std only."
+        },
+        "platform": [
+          {
+            "tags": [
+              "desktop64",
+              "other"
+            ],
+            "note": "Tested on Linux x64, macOS arm64, and Windows x64 with Goose v2026.5; targets native and wasm32."
+          }
+        ]
+      }
+    },
+    {
+      "repository": "Lemon4ksan/goose-mcp",
+      "commit": "e0eba26b25514db810d11d070accc1ee0f2d43f9",
+      "readme": "https://github.com/Lemon4ksan/goose-mcp/blob/e0eba26b25514db810d11d070accc1ee0f2d43f9/README.md",
+      "reviewed": "2026-12-18",
+      "license": "Apache-2.0",
+      "search_aliases": [
+        "mcp",
+        "model context protocol",
+        "json-rpc",
+        "stdio",
+        "sse",
+        "streamable http",
+        "sans-io"
+      ],
+      "requirements": {
+        "implementation": {
+          "kind": "goose",
+          "note": "Core mcp.goose is stdlib-only; optional mcp_http.goose uses goose-wing and goose-crypto."
+        },
+        "platform": [
+          {
+            "tags": [
+              "desktop64"
+            ],
+            "note": "Tested on Linux x64, macOS arm64, and Windows x64 with Goose v2026.5."
+          }
+        ]
+      }
+    },
+    {
+      "repository": "Lemon4ksan/goose-smtc",
+      "commit": "5298ddd752f6bf93143a27934b1a092a6c22a2a0",
+      "readme": "https://github.com/Lemon4ksan/goose-smtc/blob/5298ddd752f6bf93143a27934b1a092a6c22a2a0/README.md",
+      "reviewed": "2026-12-18",
+      "license": "Apache-2.0",
+      "search_aliases": [
+        "smtc",
+        "mpris",
+        "mpris2",
+        "media controls",
+        "now playing",
+        "dbus"
+      ],
+      "search_cautions": [
+        {
+          "terms": [
+            "macos",
+            "remote command",
+            "runloop"
+          ],
+          "note": "macOS remote command callbacks require an active Cocoa/CFRunLoop event loop in the host process."
+        }
+      ],
+      "requirements": {
+        "native": [
+          "C11 compiler (GCC or Clang) for dynamic WinRT/D-Bus/MediaPlayer shims"
+        ],
+        "platform": [
+          {
+            "tags": [
+              "desktop64"
+            ],
+            "note": "Tested on Linux x64, macOS arm64, and Windows x64 with Goose v2026.5."
           }
         ]
       }

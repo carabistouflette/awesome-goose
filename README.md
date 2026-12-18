@@ -33,6 +33,7 @@ reproducible builds.
   - [Ethereum and signing](#ethereum-and-signing)
   - [Numbers and scientific computing](#numbers-and-scientific-computing)
   - [Graphics](#graphics)
+  - [Audio and media](#audio-and-media)
   - [Time and identifiers](#time-and-identifiers)
 - [Applications](#applications)
 - [Development tools](#development-tools)
@@ -71,6 +72,8 @@ important scope limits appear where they affect the choice.
 - [carabistouflette/goose-toml](https://github.com/carabistouflette/goose-toml) — Owned TOML document parsing, mutation, and writing, with explicit limits and opt-in TOML 1.1.
 - [carabistouflette/goose-toml-edit](https://github.com/carabistouflette/goose-toml-edit) — Targeted TOML edits that preserve comments and untouched formatting.
 - [kaitk/goose-compress](https://github.com/kaitk/goose-compress) — Streaming gzip, zlib, raw DEFLATE, and zstd encoding; includes native helpers and no decoder.
+- [Lemon4ksan/goose-etch](https://github.com/Lemon4ksan/goose-etch) — Freestanding Sans-IO metadata parser, writer, and privacy stripper across 17 audio, video, and image containers; pre-1.0, writing is unsupported for TIFF, GIF, SVG, JPEG XL, and HEIF.
+- [Lemon4ksan/goose-l10n](https://github.com/Lemon4ksan/goose-l10n) — Zero-allocation localization runtime with 6-form CLDR cardinal plurals, transactional printf formatting, and RFC 9110 Accept-Language negotiation; pre-1.0, optional .xcstrings code generation uses Python 3.
 - [Macho0x/goose-deflate](https://github.com/Macho0x/goose-deflate) — Goose DEFLATE decoding and a simpler encoder, with gzip/zlib wrappers. [Compression choices](docs/CHOICES.md#compression-and-archives).
 - [Macho0x/goose-msgpack](https://github.com/Macho0x/goose-msgpack) — MessagePack codec and value tree; preserves map insertion order. Strings are raw bytes without UTF-8 validation.
 - [Macho0x/goose-toml](https://github.com/Macho0x/goose-toml) — TOML 1.0 reader with source-borrowing strings where possible; no writer. [TOML choices](docs/CHOICES.md#toml).
@@ -97,6 +100,7 @@ important scope limits appear where they affect the choice.
 - [kaitk/goose-http](https://github.com/kaitk/goose-http) — Event-loop HTTP server, routing, streaming, and WebSockets; optional TLS and newer HTTP protocols have platform limits. Experimental.
 - [kaitk/goose-tls](https://github.com/kaitk/goose-tls) — Bytes-in/bytes-out TLS using OpenSSL primitives; its default server protocol is implemented in Goose and its client uses libssl.
 - [kaitk/plod](https://github.com/kaitk/plod) — REST framework over kaitk/goose-http with typed extractors, middleware, and optional OpenAPI generation; intended for prototypes today.
+- [Lemon4ksan/goose-mcp](https://github.com/Lemon4ksan/goose-mcp) — Model Context Protocol server and client state machines over stdio and memory transports, with JSON-RPC 2.0 wire framing and Draft 2020-12 schema validation; pre-1.0, optional `mcp_http` Streamable HTTP/SSE transport requires `goose-wing` and `goose-crypto`.
 - [SorinS/httpgoose](https://github.com/SorinS/httpgoose) — HTTP/1.1 and HTTP/2 client and server connections without I/O, HPACK, URLs, cookies, and a client with Go's redirect/credential policy (Basic, Digest, NTLMv2) and proxies; HTTPS via SorinS/tlsgoose, sockets via SorinS/netgoose.
 - [SorinS/ldapgoose](https://github.com/SorinS/ldapgoose) — LDAPv3 client after go-ldap: requests, filters, DNs, LDIF and SASL (DIGEST-MD5); no I/O, the caller owns the socket and TLS.
 - [SorinS/netgoose](https://github.com/SorinS/netgoose) — TCP client sockets after Go's net: dial with a deadline, reads and writes with timeouts, closed-connection checks; a small C file built by `goose build`, POSIX and Winsock.
@@ -141,6 +145,11 @@ important scope limits appear where they affect the choice.
 
 - [kaitk/goose-ngfx](https://github.com/kaitk/goose-ngfx) — NoGraphicsAPI bindings using Metal/Vulkan and Slang; requires the corresponding SDKs and hardware, with Linux presentation unavailable in the documented snapshot.
 - [lamweilun/raygoose](https://github.com/lamweilun/raygoose) — Generated raylib bindings and a Goose raymath port; desktop 64-bit targets, with documented callback and platform limitations.
+
+### Audio and media
+
+- [Lemon4ksan/goose-audio](https://github.com/Lemon4ksan/goose-audio) — Cross-platform OS audio output, endpoint and Windows process loopback capture, SPSC ring buffers, and multi-slot software mixer; pre-1.0, requires a C11 compiler for shims that dynamically load WASAPI, CoreAudio, PulseAudio, or ALSA at runtime.
+- [Lemon4ksan/goose-smtc](https://github.com/Lemon4ksan/goose-smtc) — System Media Transport Controls binding Windows WinRT SMTC, Linux MPRIS2 over `libdbus-1`, and macOS MediaPlayer; pre-1.0, requires a C11 compiler for dynamic OS shims, and macOS remote command callbacks require an active Cocoa/CFRunLoop in the host process.
 
 ### Time and identifiers
 
